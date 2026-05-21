@@ -1,6 +1,6 @@
 For Figure 1b, mean approximation error
 
-Produced by: implementing_logreg.ipynb, section
+Produced by: public_logreg_reproduction.ipynb, section
 "Figure 1b arrays: mean approximation error"
 
 Cached arrays:

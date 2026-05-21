@@ -1,7 +1,7 @@
 # Cached Array Provenance
 
 This file documents the cached `.txt` arrays used by
-`implementing_logreg.ipynb` to regenerate the paper figures.  The notebook is
+`public_logreg_reproduction.ipynb` to regenerate the paper figures.  The notebook is
 cached-by-default: leave the `REGENERATE_*` flags as `False` to load these
 arrays, or set a flag to `True` to overwrite the corresponding files using the
 parameters below.
@@ -9,8 +9,8 @@ parameters below.
 ## Figure 1b: Mean Approximation Error
 
 Files:
-- `la_err_mean.txt`
-- `skew_err_mean.txt`
+- `data/la_err_mean.txt`
+- `data/skew_err_mean.txt`
 
 Generation cell:
 - `REGENERATE_FIGURE1B_ARRAYS`
@@ -28,10 +28,10 @@ Parameters:
 ## Figure 2a: Posterior Probability Curves
 
 Files:
-- `pi_probs.txt`
-- `skew_probs.txt`
-- `meanprob_pi.txt`
-- `meanprob_skewla.txt`
+- `data/pi_probs.txt`
+- `data/skew_probs.txt`
+- `data/meanprob_pi.txt`
+- `data/meanprob_skewla.txt`
 
 Generation cell:
 - `REGENERATE_FIGURE2A_ARRAYS`
@@ -50,8 +50,8 @@ Parameters:
 ## Figure 2b: Probability Approximation Error
 
 Files:
-- `la_err_prob.txt`
-- `skew_err_prob.txt`
+- `data/la_err_prob.txt`
+- `data/skew_err_prob.txt`
 
 Generation cell:
 - `REGENERATE_FIGURE2B_ARRAYS`
@@ -70,10 +70,10 @@ Parameters:
 ## Figure 3: Dimension Scaling
 
 Files:
-- `ltv_blue.txt`
-- `ltv_red.txt`
-- `norm_blue.txt`
-- `norm_red.txt`
+- `data/ltv_blue.txt`
+- `data/ltv_red.txt`
+- `data/norm_blue.txt`
+- `data/norm_red.txt`
 
 Generation cell:
 - `REGENERATE_FIGURE3_ARRAYS`

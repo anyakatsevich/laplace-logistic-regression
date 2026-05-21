@@ -1,6 +1,6 @@
 For Figure 2b, probability approximation error
 
-Produced by: implementing_logreg.ipynb, section
+Produced by: public_logreg_reproduction.ipynb, section
 "Figure 2 arrays: posterior probabilities and probability approximation error"
 
 Cached arrays:
