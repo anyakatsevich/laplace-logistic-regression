@@ -1,0 +1,19 @@
+For Figure 2b, probability approximation error
+
+Produced by: implementing_logreg.ipynb, section
+"Figure 2 arrays: posterior probabilities and probability approximation error"
+
+Cached arrays:
+- la_err_prob.txt
+- skew_err_prob.txt
+
+Parameters:
+- d = 2
+- beta = (1, 0)
+- n = 100, 200, ..., 1000
+- n_reps = 20
+- data/MC RNG = np.random.default_rng(22)
+- feature scale = 1.0
+- true probability quadrature grid_range = 5.0
+- true probability quadrature n_grid = 200
+- skew-LA probability n_mc = 1000000

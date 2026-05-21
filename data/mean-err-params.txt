@@ -1,0 +1,18 @@
+For Figure 1b, mean approximation error
+
+Produced by: implementing_logreg.ipynb, section
+"Figure 1b arrays: mean approximation error"
+
+Cached arrays:
+- la_err_mean.txt
+- skew_err_mean.txt
+
+Parameters:
+- d = 2
+- beta = (1, 0)
+- n = 100, 200, ..., 1000
+- n_reps = 10
+- data RNG = np.random.default_rng(1)
+- feature scale = 2.0
+- posterior mean quadrature grid_range = 8.0
+- posterior mean quadrature n_grid = 500
