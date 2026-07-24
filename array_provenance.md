@@ -90,3 +90,32 @@ Parameters:
   - `20_000` for `d < 25`
   - `10_000` for `25 <= d < 50`
   - `5_000` for `d >= 50`
+
+## Coordinate Credible-Interval Table
+
+File:
+- `data/credible_interval_table_data.csv`
+
+Generation cell:
+- `RECOMPUTE_TABLE`
+
+Implementation:
+- `credible_interval_table.py`
+
+Parameters:
+- `d = 2`
+- `beta = (1, 0)`
+- `n_values = (20, 40, 80, 160)`
+- `n_reps = 50`
+- data RNG seed `20260722`
+- feature scale `1.0`
+- nominal interval level `95%`
+- reported coordinate `b_1`
+- posterior quadrature `grid_size = 401`
+
+The CSV caches medians and interquartile ranges for the posterior left-tail,
+right-tail, and central-mass probabilities of the ordinary-LA and skew-LA
+intervals. It also records usable-replicate counts and coordinate skewness
+diagnostics. All 50 replicates at each displayed value of `n` admitted both
+skew-LA quantiles on the principal strictly increasing branch of the corrected
+CDF.

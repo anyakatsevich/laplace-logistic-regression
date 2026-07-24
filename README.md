@@ -1,7 +1,8 @@
 # Logistic Regression Laplace Approximation Experiments
 
 This repository contains code and cached simulation outputs for reproducing the
-logistic-regression figures from the paper.
+logistic-regression figures and coordinate credible-interval table from the
+paper.
 
 The main entry point is `public_logreg_reproduction.ipynb`. By default, the
 notebook loads cached arrays from `data/` so it can be run quickly. Each cached
@@ -11,10 +12,13 @@ the notebook to `True`.
 ## Contents
 
 - `public_logreg_reproduction.ipynb`: public reproduction notebook for the
-  logistic-regression experiments and figures.
+  logistic-regression experiments, figures, and credible-interval table.
 - `logistic_regression.py`: implementation of the logistic-regression model,
   Laplace approximation, skew correction, and leading TV term.
-- `data/`: cached numerical arrays used by the notebook.
+- `credible_interval_table.py`: corrected marginal-CDF inversion and
+  two-dimensional quadrature used for the credible-interval table.
+- `data/`: cached numerical arrays and credible-interval summaries used by the
+  notebook.
 - `array_provenance.md`: parameters and random seeds used to generate each
   cached array.
 - `requirements.txt`: Python package requirements.
@@ -50,10 +54,12 @@ the relevant flag to `True`:
 - `RECOMPUTE_FIGURE2A_ARRAYS`
 - `RECOMPUTE_FIGURE2B_ARRAYS`
 - `RECOMPUTE_FIGURE3_ARRAYS`
+- `RECOMPUTE_TABLE`
 
 Some regenerations are computationally expensive, especially Figure 2b and
-Figure 3. See `array_provenance.md` for seeds, dimensions, grid settings, and
-Monte Carlo sample sizes.
+Figure 3. Recomputing the credible-interval table also requires repeated
+two-dimensional quadrature. See `array_provenance.md` for seeds, dimensions,
+grid settings, and Monte Carlo sample sizes.
 
 ## Notes
 
