@@ -1,9 +1,9 @@
 # Cached Array Provenance
 
-This file documents the cached `.txt` arrays used by
-`public_logreg_reproduction.ipynb` to regenerate the paper figures.  The notebook is
-cached-by-default: leave the `REGENERATE_*` flags as `False` to load these
-arrays, or set a flag to `True` to overwrite the corresponding files using the
+This file documents the cached arrays used by
+`public_logreg_reproduction.ipynb` to regenerate the paper figures. The notebook is
+cached-by-default: leave the `RECOMPUTE_*` flags as `False` to load these
+arrays, or set a flag to `True` to overwrite the corresponding file using the
 parameters below.
 
 ## Figure 1b: Mean Approximation Error
@@ -13,7 +13,7 @@ Files:
 - `data/skew_err_mean.txt`
 
 Generation cell:
-- `REGENERATE_FIGURE1B_ARRAYS`
+- `RECOMPUTE_FIGURE1B_ARRAYS`
 
 Parameters:
 - `d = 2`
@@ -34,7 +34,7 @@ Files:
 - `data/meanprob_skewla.txt`
 
 Generation cell:
-- `REGENERATE_FIGURE2A_ARRAYS`
+- `RECOMPUTE_FIGURE2A_ARRAYS`
 
 Parameters:
 - `d = 2`
@@ -54,7 +54,7 @@ Files:
 - `data/skew_err_prob.txt`
 
 Generation cell:
-- `REGENERATE_FIGURE2B_ARRAYS`
+- `RECOMPUTE_FIGURE2B_ARRAYS`
 
 Parameters:
 - `d = 2`
@@ -67,7 +67,59 @@ Parameters:
 - true probability quadrature `n_grid = 200`
 - skew-LA probability `n_mc = 1_000_000`
 
-## Figure 3: Dimension Scaling
+## Figure 3a: Standardized Marginal CDFs
+
+File:
+
+- `data/standardized_marginal_cdf_q095.npz`
+
+Generation cell:
+
+- `RECOMPUTE_FIGURE3A_ARRAYS`
+
+Parameters:
+
+- `d = 2`, `n = 20`, coordinate `j = 1`, `beta = (1, 0)`
+- quantile level `q = 0.95`
+- data RNG seed `20260750`
+- feature scale `1.0`
+- posterior quadrature `grid_sd = 7.0`, `n_grid = 401`
+
+The cache contains the standardized CDF grid, reference CDF values, analytic
+skew coefficients, and the three displayed quantile markers.
+
+The coefficients use the Section 3.2 convention
+`a_j = sum_i kappa_i u_ij^3` and `b_j = sum_i kappa_i u_ij h_i`, so the
+standardized corrected CDF is
+`Phi(z) + phi(z) [a_j (z^2 - 1) + 3 b_j] / 6`.
+
+## Figure 3b: Marginal-Quantile Error Rates
+
+File:
+
+- `data/marginal_quantile_q095_j1_rates.npz`
+
+Generation cell:
+
+- `RECOMPUTE_FIGURE3B_ARRAYS`
+
+Parameters:
+
+- `d = 2`, coordinate `j = 1`, `beta = (1, 0)`
+- quantile level `q = 0.95`
+- `n = [50, 75, 100, 150, 225, 325, 475, 700]`
+- `n_reps = 30`
+- data RNG seed `20260810`
+- feature scale `1.0`
+- posterior quadrature `grid_sd = 7.0`, `n_grid = 401`
+- fits use `compute_ebar3 = False`
+- accepted fits require a MAP gradient infinity norm at most `1e-5`
+
+The cache contains the median errors, interquartile bands, usable-replicate
+counts, and maximum accepted MAP-gradient norm at each sample size. It does not
+cache or render the sandbox's per-sample-size results table.
+
+## Figure 4: Dimension Scaling
 
 Files:
 - `data/ltv_blue.txt`
@@ -76,7 +128,7 @@ Files:
 - `data/norm_red.txt`
 
 Generation cell:
-- `REGENERATE_FIGURE3_ARRAYS`
+- `RECOMPUTE_FIGURE4_ARRAYS`
 
 Parameters:
 - `d_vals = np.arange(5, 81, 5)`
@@ -90,32 +142,3 @@ Parameters:
   - `20_000` for `d < 25`
   - `10_000` for `25 <= d < 50`
   - `5_000` for `d >= 50`
-
-## Coordinate Credible-Interval Table
-
-File:
-- `data/credible_interval_table_data.csv`
-
-Generation cell:
-- `RECOMPUTE_TABLE`
-
-Implementation:
-- `credible_interval_table.py`
-
-Parameters:
-- `d = 2`
-- `beta = (1, 0)`
-- `n_values = (20, 40, 80, 160)`
-- `n_reps = 50`
-- data RNG seed `20260722`
-- feature scale `1.0`
-- nominal interval level `95%`
-- reported coordinate `b_1`
-- posterior quadrature `grid_size = 401`
-
-The CSV caches medians and interquartile ranges for the posterior left-tail,
-right-tail, and central-mass probabilities of the ordinary-LA and skew-LA
-intervals. It also records usable-replicate counts and coordinate skewness
-diagnostics. All 50 replicates at each displayed value of `n` admitted both
-skew-LA quantiles on the principal strictly increasing branch of the corrected
-CDF.
